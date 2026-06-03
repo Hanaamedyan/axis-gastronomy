@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="An avant-garde molecular dining experience where open-fire craft meets nocturnal luxury — AXIS Gastronomy."/>
+<title>AXIS Gastronomy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garant:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Raleway:wght@200;300;400;500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet"/>
+<style>
+/* ── TOKENS ─────────────────────────────────────────── */
+:root {
+  --ink:      #09080b;
+  --ink-2:    #141218;
+  --ink-3:    #1e1b22;
+  --ember:    #d9561c;
+  --ember-lt: #f07030;
+  --gold:     #c49a3a;
+  --gold-lt:  #e0b85a;
+  --ivory:    #f0ebe0;
+  --ivory-2:  #e8e0d0;
+  --muted:    rgba(240,235,224,0.42);
+  --muted-2:  rgba(240,235,224,0.18);
+  --border:   rgba(240,235,224,0.08);
+  --border-2: rgba(240,235,224,0.14);
+}
+
+/* ── RESET ──────────────────────────────────────────── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  background: var(--ink);
+  color: var(--ivory);
+  font-family: 'Raleway', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── CURSOR ─────────────────────────────────────────── */
+#cur { position:fixed; width:8px; height:8px; background:var(--ember); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:width .2s,height .2s,background .2s; }
+#cur-ring { position:fixed; width:36px; height:36px; border:1px solid rgba(217,86,28,0.4); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:width .3s,height .3s; }
+body:has(a:hover,button:hover) #cur { width:16px; height:16px; }
+body:has(a:hover,button:hover) #cur-ring { width:52px; height:52px; border-color:var(--ember); }
+
+/* ── GRAIN ──────────────────────────────────────────── */
+body::after {
+  content:''; position:fixed; inset:0; pointer-events:none; z-index:997;
+  opacity:.03;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:160px;
+}
+
+/* ── NAV ────────────────────────────────────────────── */
+nav {
+  position: fixed; top:0; left:0; right:0; z-index:100;
+  display: flex; justify-content:space-between; align-items:center;
+  padding: 28px 52px;
+  transition: background .5s, padding .4s, border-color .4s;
+  border-bottom: 1px solid transparent;
+}
+nav.scrolled {
+  background: rgba(9,8,11,0.94);
+  backdrop-filter: blur(18px);
+  padding: 18px 52px;
+  border-bottom-color: var(--border);
+}
+.nav-brand {
+  font-family: 'Cormorant Garant', serif;
+  font-size: 22px; font-weight: 400; letter-spacing: 8px;
+  text-transform: uppercase; color: var(--ivory);
+  text-decoration: none; display:flex; flex-direction:column; line-height:1;
+}
+.nav-brand em {
+  font-size: 8px; font-style: normal; letter-spacing: 5px;
+  color: var(--ember); margin-top: 3px; font-family:'DM Mono',monospace;
+}
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a {
+  font-family: 'DM Mono', monospace; font-size:10px; letter-spacing:3px;
+  text-transform: uppercase; color: var(--muted);
+  text-decoration: none; transition: color .25s;
+}
+.nav-links a:hover { color: var(--ivory); }
+.nav-reserve {
+  font-family: 'DM Mono', monospace; font-size:9px; letter-spacing:3px;
+  text-transform: uppercase; color: var(--ink); background: var(--ember);
+  border: none; padding: 10px 22px; cursor: none;
+  text-decoration: none; display:inline-block;
+  transition: background .2s, transform .2s;
+}
+.nav-reserve:hover { background: var(--ember-lt); transform:translateY(-1px); }
+
+/* ── HERO ────────────────────────────────────────────── */
+#hero {
+  min-height: 100vh; position:relative;
+  display: flex; align-items:flex-end; overflow:hidden;
+  padding: 0 52px 80px;
+}
+.hero-img { position:absolute; inset:0; z-index:0; overflow:hidden; }
+.hero-img img {
+  width:100%; height:100%; object-fit:cover;
+  object-position: center 40%;
+  transform: scale(1.06);
+  animation: hzoom 18s cubic-bezier(.2,0,.1,1) forwards;
+}
+@keyframes hzoom { to { transform:scale(1); } }
+.hero-veil {
+  position:absolute; inset:0; z-index:1;
+  background:
+    linear-gradient(0deg, rgba(9,8,11,0.96) 0%, rgba(9,8,11,0.5) 35%, rgba(9,8,11,0.1) 65%, rgba(9,8,11,0.4) 100%),
+    radial-gradient(ellipse 60% 100% at 20% 50%, rgba(9,8,11,0.5) 0%, transparent 60%);
+}
+.hero-body { position:relative; z-index:2; display:flex; justify-content:space-between; align-items:flex-end; width:100%; gap:40px; }
+.hero-left { max-width:700px; }
+.hero-issue {
+  font-family:'DM Mono',monospace; font-size:9px; letter-spacing:4px;
+  text-transform:uppercase; color:var(--ember); margin-bottom:22px;
+  display:flex; align-items:center; gap:12px;
+  opacity:0; animation:fadeUp .7s ease .1s forwards;
+}
+.hero-issue::before { content:''; width:28px; height:1px; background:var(--ember); }
+
+.hero-title {
+  font-family: 'Cormorant Garant', serif;
+  font-size: clamp(72px, 10vw, 148px);
+  font-weight: 300; line-height: .88;
+  letter-spacing: -1px; margin-bottom: 0;
+}
+.hero-title .hl { display:block; overflow:hidden; }
+.hero-title .hli {
+  display:block; opacity:0; transform:translateY(105%);
+  animation: lineUp .95s cubic-bezier(.16,1,.3,1) forwards;
+}
+.hero-title .hl:nth-child(1) .hli { animation-delay:.2s; }
+.hero-title .hl:nth-child(2) .hli { animation-delay:.34s; font-style:italic; color:var(--ember-lt); }
+.hero-title .hl:nth-child(3) .hli { animation-delay:.48s; }
+@keyframes lineUp { to { opacity:1; transform:translateY(0); } }
+
+.hero-sub {
+  font-family:'Cormorant Garant', serif;
+  font-size:17px; font-style:italic; font-weight:300;
+  color:var(--muted); line-height:1.75;
+  max-width:480px; margin:28px 0 44px;
+  opacity:0; animation:fadeUp .7s ease .75s forwards;
+}
+.hero-actions {
+  display:flex; gap:14px; flex-wrap:wrap;
+  opacity:0; animation:fadeUp .7s ease .95s forwards;
+}
+.btn-ember {
+  font-family:'DM Mono',monospace; font-size:10px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--ink); background:var(--ember);
+  padding:15px 34px; border:none; cursor:none;
+  text-decoration:none; display:inline-block;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  box-shadow:0 0 40px rgba(217,86,28,0.3);
+  transition:background .2s, transform .2s, box-shadow .2s;
+}
+.btn-ember:hover { background:var(--ember-lt); transform:translateY(-2px); box-shadow:0 0 60px rgba(217,86,28,0.5); }
+.btn-ghost {
+  font-family:'DM Mono',monospace; font-size:10px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--muted);
+  border:1px solid var(--border-2); padding:14px 34px;
+  text-decoration:none; display:inline-block; transition:all .2s;
+}
+.btn-ghost:hover { color:var(--ivory); border-color:var(--ember); }
+
+.hero-right {
+  text-align:right; flex-shrink:0;
+  opacity:0; animation:fadeUp .7s ease 1.1s forwards;
+  border-left:1px solid var(--border); padding-left:36px;
+  display:flex; flex-direction:column; gap:28px;
+}
+.hstat-num {
+  font-family:'Cormorant Garant',serif; font-size:44px;
+  font-weight:300; color:var(--ivory); line-height:1;
+}
+.hstat-num em { color:var(--ember); font-style:normal; }
+.hstat-label {
+  font-family:'DM Mono',monospace; font-size:8px;
+  letter-spacing:2.5px; text-transform:uppercase; color:var(--muted); margin-top:4px;
+}
+.hero-scroll {
+  position:absolute; bottom:36px; left:50%;
+  transform:translateX(-50%); display:flex;
+  flex-direction:column; align-items:center; gap:8px; z-index:2;
+  opacity:0; animation:fadeUp .7s ease 1.3s forwards;
+}
+.hero-scroll span { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+.scroll-flame { width:1px; height:44px; background:linear-gradient(180deg,var(--ember),transparent); animation:flicker 2.5s ease-in-out infinite; }
+@keyframes flicker { 0%,100%{opacity:.3;transform:scaleY(1)} 40%{opacity:1;transform:scaleY(1.15)} 70%{opacity:.7;transform:scaleY(.9)} }
+@keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── EMBER DIVIDER ──────────────────────────────────── */
+.ember-line {
+  width:100%; height:1px;
+  background:linear-gradient(90deg, transparent 0%, var(--ember) 30%, var(--gold) 50%, var(--ember) 70%, transparent 100%);
+  box-shadow:0 0 12px rgba(217,86,28,0.3);
+}
+
+/* ── TICKER ─────────────────────────────────────────── */
+.ticker-wrap { background:var(--ink-2); padding:14px 0; overflow:hidden; white-space:nowrap; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.ticker-track { display:inline-flex; align-items:center; animation:tck 32s linear infinite; }
+.t-word { font-family:'Cormorant Garant',serif; font-size:15px; font-weight:300; letter-spacing:5px; text-transform:uppercase; color:var(--muted); padding:0 36px; }
+.t-word.lit { color:var(--ivory); font-style:italic; }
+.t-gem { color:var(--ember); font-size:10px; padding:0 10px; }
+@keyframes tck { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+/* ── SECTION COMMONS ─────────────────────────────────── */
+.sec-tag {
+  font-family:'DM Mono',monospace; font-size:9px;
+  letter-spacing:4px; text-transform:uppercase; color:var(--ember);
+  display:flex; align-items:center; gap:12px; margin-bottom:18px;
+}
+.sec-tag::before { content:''; width:24px; height:1px; background:var(--ember); }
+.sec-title {
+  font-family:'Cormorant Garant',serif;
+  font-size:clamp(40px,5.5vw,80px); font-weight:300;
+  line-height:.95; letter-spacing:-1px; margin-bottom:20px;
+}
+.sec-title em { font-style:italic; color:var(--ember-lt); }
+.sec-body { font-size:15px; color:var(--muted); line-height:1.95; max-width:520px; }
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .9s cubic-bezier(.16,1,.3,1), transform .9s cubic-bezier(.16,1,.3,1); }
+.reveal.in { opacity:1; transform:translateY(0); }
+.d1{transition-delay:.08s} .d2{transition-delay:.16s} .d3{transition-delay:.24s} .d4{transition-delay:.32s} .d5{transition-delay:.40s}
+
+/* ── PHILOSOPHY ─────────────────────────────────────── */
+#philosophy {
+  background: var(--ink-2);
+  display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:0;
+  min-height:80vh; overflow:hidden;
+}
+.phil-img { height:100%; min-height:560px; position:relative; overflow:hidden; }
+.phil-img img { width:100%; height:100%; object-fit:cover; object-position:center; display:block; transition:transform .8s cubic-bezier(.16,1,.3,1); }
+#philosophy:hover .phil-img img { transform:scale(1.04); }
+.phil-img-veil { position:absolute; inset:0; background:linear-gradient(90deg, transparent 40%, var(--ink-2) 100%); }
+.phil-body { padding:80px 72px 80px 52px; }
+.phil-quote {
+  font-family:'Cormorant Garant',serif;
+  font-size:clamp(22px,2.5vw,34px); font-weight:300; font-style:italic;
+  line-height:1.55; color:var(--ivory-2); margin:32px 0 40px;
+  border-left:2px solid var(--ember); padding-left:28px;
+}
+.phil-signature {
+  font-family:'DM Mono',monospace; font-size:9px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--ember); margin-bottom:36px;
+}
+
+/* ── TASTING MENU ────────────────────────────────────── */
+#menu { background:var(--ink); padding:100px 52px; }
+.menu-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:64px; flex-wrap:wrap; gap:28px; }
+.menu-season { font-family:'Cormorant Garant',serif; font-size:13px; font-style:italic; letter-spacing:2px; color:var(--ember); margin-bottom:6px; }
+.menu-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+.course-card {
+  background:var(--ink-2); padding:36px 36px 32px;
+  border:1px solid var(--border); position:relative; overflow:hidden;
+  transition:border-color .3s, background .3s; cursor:none;
+}
+.course-card::before {
+  content:''; position:absolute; left:0; top:0; bottom:0;
+  width:2px; background:linear-gradient(180deg, var(--ember), var(--gold));
+  transform:scaleY(0); transform-origin:bottom;
+  transition:transform .5s cubic-bezier(.16,1,.3,1);
+}
+.course-card:hover { border-color:var(--border-2); background:var(--ink-3); }
+.course-card:hover::before { transform:scaleY(1); }
+.course-img { width:100%; height:180px; object-fit:cover; display:block; margin-bottom:28px; transition:transform .6s cubic-bezier(.16,1,.3,1); }
+.course-card:hover .course-img { transform:scale(1.03); }
+.course-num {
+  font-family:'DM Mono',monospace; font-size:9px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--ember); margin-bottom:10px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.course-price { color:var(--gold); font-size:10px; }
+.course-name {
+  font-family:'Cormorant Garant',serif; font-size:26px; font-weight:400;
+  letter-spacing:.5px; margin-bottom:8px; line-height:1.15;
+}
+.course-desc { font-size:13px; color:var(--muted); line-height:1.75; margin-bottom:18px; }
+.course-tags { display:flex; flex-wrap:wrap; gap:6px; }
+.course-tag {
+  font-family:'DM Mono',monospace; font-size:8px; letter-spacing:2px;
+  text-transform:uppercase; padding:4px 10px;
+  border:1px solid var(--border); color:var(--muted-2);
+}
+
+/* ── FIRE STRIP ─────────────────────────────────────── */
+#fire-strip { height:420px; position:relative; overflow:visible; }
+#fire-strip img { width:100%; height:100%; object-fit:cover; object-position:center 30%; display:block; }
+#fire-strip .veil {
+  position:absolute; inset:0;
+  background:linear-gradient(0deg, rgba(9,8,11,0.85) 0%, rgba(9,8,11,0.2) 40%, rgba(9,8,11,0.2) 60%, rgba(9,8,11,0.85) 100%);
+}
+#fire-strip .strip-text {
+  position:absolute; inset:0; display:flex; flex-direction:column;
+  align-items:center; justify-content:center; text-align:center;
+  padding:0 40px;
+}
+#fire-strip .strip-title {
+  font-family:'Cormorant Garant',serif;
+  font-size:clamp(36px,5vw,72px); font-weight:300; font-style:italic;
+  color:var(--ivory); letter-spacing:2px; line-height:1.1; margin-bottom:16px;
+  text-shadow:0 0 60px rgba(217,86,28,0.6);
+}
+#fire-strip .strip-sub {
+  font-family:'DM Mono',monospace; font-size:10px; letter-spacing:4px;
+  text-transform:uppercase; color:var(--ember);
+}
+
+/* ── EXPERIENCE GRID ────────────────────────────────── */
+#experience { background:var(--ink); padding:100px 52px; }
+.exp-header { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:56px; flex-wrap:wrap; gap:24px; }
+.exp-grid { display:grid; grid-template-columns:1fr 1fr 1fr; grid-template-rows:auto auto; gap:3px; }
+.exp-cell { position:relative; overflow:hidden; background:var(--ink-2); }
+.exp-cell:first-child { grid-row:span 2; }
+.exp-cell img { width:100%; height:100%; object-fit:cover; display:block; min-height:220px; transition:transform .7s cubic-bezier(.16,1,.3,1); }
+.exp-cell:first-child img { min-height:480px; }
+.exp-cell:hover img { transform:scale(1.06); }
+.exp-veil { position:absolute; inset:0; background:linear-gradient(0deg, rgba(9,8,11,0.7) 0%, transparent 55%); }
+.exp-caption {
+  position:absolute; bottom:16px; left:18px;
+  font-family:'DM Mono',monospace; font-size:8px; letter-spacing:2.5px;
+  text-transform:uppercase; color:var(--ember);
+}
+
+/* ── CHEF ────────────────────────────────────────────── */
+#chef { background:var(--ink-2); padding:100px 52px; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.chef-img { position:relative; aspect-ratio:3/4; overflow:hidden; }
+.chef-img img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+.chef-img-veil { position:absolute; inset:0; background:linear-gradient(0deg, rgba(9,8,11,0.6) 0%, transparent 50%); }
+.chef-award {
+  position:absolute; bottom:24px; left:24px;
+  background:rgba(9,8,11,0.88); border:1px solid var(--border-2);
+  padding:14px 18px; backdrop-filter:blur(8px);
+}
+.award-num { font-family:'Cormorant Garant',serif; font-size:36px; font-weight:300; color:var(--ember); line-height:1; }
+.award-label { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+.chef-body {}
+.chef-name { font-family:'Cormorant Garant',serif; font-size:clamp(36px,4vw,58px); font-weight:300; line-height:1; margin-bottom:4px; letter-spacing:-1px; }
+.chef-title { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--ember); margin-bottom:32px; }
+.chef-bio { font-size:15px; color:var(--muted); line-height:1.95; margin-bottom:40px; }
+.chef-facts { display:flex; flex-direction:column; gap:0; }
+.chef-fact { padding:18px 0; border-top:1px solid var(--border); display:flex; align-items:baseline; gap:16px; }
+.chef-fact:last-child { border-bottom:1px solid var(--border); }
+.fact-num { font-family:'Cormorant Garant',serif; font-size:32px; font-weight:300; color:var(--ivory); flex-shrink:0; min-width:64px; }
+.fact-num em { color:var(--ember); font-style:normal; }
+.fact-label { font-size:13px; color:var(--muted); line-height:1.5; }
+
+/* ── EVENTS ──────────────────────────────────────────── */
+#events { background:var(--ink); padding:100px 52px; }
+.events-header { margin-bottom:56px; }
+.events-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; }
+.event-card {
+  background:var(--ink-2); border:1px solid var(--border);
+  overflow:hidden; transition:border-color .3s; cursor:none;
+}
+.event-card:hover { border-color:var(--ember); }
+.event-img { height:200px; position:relative; overflow:hidden; background:var(--ink-3); }
+.event-img img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .6s cubic-bezier(.16,1,.3,1); }
+.event-card:hover .event-img img { transform:scale(1.07); }
+.event-img-veil { position:absolute; inset:0; background:linear-gradient(0deg,rgba(9,8,11,0.7) 0%, transparent 60%); }
+.event-type { position:absolute; bottom:14px; left:14px; font-family:'DM Mono',monospace; font-size:8px; letter-spacing:2px; text-transform:uppercase; color:var(--ember); }
+.event-body { padding:26px 24px 28px; }
+.event-date { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2.5px; text-transform:uppercase; color:var(--ember); margin-bottom:10px; }
+.event-name { font-family:'Cormorant Garant',serif; font-size:22px; font-weight:400; margin-bottom:10px; line-height:1.2; }
+.event-desc { font-size:13px; color:var(--muted); line-height:1.7; margin-bottom:20px; }
+.event-price { font-family:'Cormorant Garant',serif; font-size:18px; font-weight:300; color:var(--gold); }
+.event-price span { font-family:'DM Mono',monospace; font-size:9px; color:var(--muted); }
+
+/* ── RESERVATION ─────────────────────────────────────── */
+#reserve {
+  background:var(--ink-2); padding:100px 52px;
+  display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start;
+}
+.reserve-info .sec-title { margin-bottom:16px; }
+.reserve-detail { margin-top:40px; display:flex; flex-direction:column; gap:0; }
+.rdetail { padding:18px 0; border-top:1px solid var(--border); display:flex; gap:16px; }
+.rdetail:last-child { border-bottom:1px solid var(--border); }
+.rdetail-icon { font-size:16px; flex-shrink:0; margin-top:2px; }
+.rdetail-label { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2px; text-transform:uppercase; color:var(--ember); margin-bottom:4px; }
+.rdetail-val { font-size:14px; color:var(--muted); line-height:1.6; }
+.reserve-form {}
+.form-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.fgroup { margin-bottom:16px; }
+.flabel { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:2.5px; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:8px; }
+.finput, .fselect, .ftextarea {
+  width:100%; background:rgba(240,235,224,0.04);
+  border:1px solid var(--border); border-bottom-color: var(--border-2);
+  color:var(--ivory); padding:13px 16px;
+  font-family:'Raleway',sans-serif; font-size:14px; font-weight:300;
+  outline:none; transition:border-color .2s, background .2s;
+  -webkit-appearance:none;
+}
+.finput:focus, .fselect:focus, .ftextarea:focus { border-color:var(--ember); background:rgba(217,86,28,0.04); }
+.finput::placeholder, .ftextarea::placeholder { color:var(--muted-2); }
+.fselect { cursor:none; }
+.ftextarea { resize:none; height:96px; }
+.btn-submit {
+  font-family:'DM Mono',monospace; font-size:10px; letter-spacing:3px;
+  text-transform:uppercase; color:var(--ink); background:var(--ember);
+  border:none; padding:16px 36px; width:100%; cursor:none; margin-top:8px;
+  clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));
+  box-shadow:0 0 30px rgba(217,86,28,0.2);
+  transition:background .2s, box-shadow .2s, transform .2s;
+}
+.btn-submit:hover { background:var(--ember-lt); box-shadow:0 0 50px rgba(217,86,28,0.4); transform:translateY(-1px); }
+.form-note { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:1.5px; color:var(--muted); margin-top:14px; text-align:center; line-height:1.7; }
+
+/* ── FOOTER ──────────────────────────────────────────── */
+footer { background:var(--ink); border-top:1px solid var(--border); padding:72px 52px 44px; }
+.footer-top { display:grid; grid-template-columns:2fr 1fr 1fr 1fr; gap:60px; margin-bottom:64px; }
+.footer-brand { font-family:'Cormorant Garant',serif; font-size:28px; font-weight:300; letter-spacing:8px; text-transform:uppercase; color:var(--ivory); margin-bottom:6px; }
+.footer-sub { font-family:'DM Mono',monospace; font-size:8px; letter-spacing:4px; text-transform:uppercase; color:var(--ember); margin-bottom:20px; }
+.footer-desc { font-size:13px; color:var(--muted); line-height:1.9; max-width:260px; }
+.footer-col h5 { font-family:'DM Mono',monospace; font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--ember); margin-bottom:20px; }
+.footer-col ul { list-style:none; display:flex; flex-direction:column; gap:12px; }
+.footer-col a { font-size:13px; color:var(--muted); text-decoration:none; transition:color .2s; }
+.footer-col a:hover { color:var(--ivory); }
+.footer-bottom { border-top:1px solid var(--border); padding-top:28px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+.footer-copy { font-family:'DM Mono',monospace; font-size:10px; letter-spacing:1.5px; color:var(--muted); }
+.footer-socials { display:flex; gap:10px; }
+.soc { width:34px; height:34px; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--muted); text-decoration:none; font-family:'DM Mono',monospace; font-size:9px; transition:all .2s; }
+.soc:hover { border-color:var(--ember); color:var(--ember); background:rgba(217,86,28,0.07); }
+
+/* ── image fallback gradients (show when photo fails to load) ── */
+.course-card:nth-child(1) .course-img-wrap { background: radial-gradient(ellipse at 55% 40%, #3d1a06 0%, #1a0a04 60%, #0e0806 100%); }
+.course-card:nth-child(2) .course-img-wrap { background: radial-gradient(ellipse at 50% 40%, #071828 0%, #030d18 60%, #020608 100%); }
+.course-card:nth-child(3) .course-img-wrap { background: radial-gradient(ellipse at 50% 50%, #3a1008 0%, #1c0804 60%, #0d0503 100%); }
+.course-card:nth-child(4) .course-img-wrap { background: radial-gradient(ellipse at 50% 40%, #1e1208 0%, #0e0a06 100%); }
+
+.exp-cell:nth-child(4) { background: radial-gradient(ellipse at 50% 30%, #1a1410 0%, #0a0806 100%); }
+.exp-cell:nth-child(5) { background: radial-gradient(ellipse at 50% 30%, #1a0e18 0%, #0d060b 100%); }
+
+.course-img-wrap { position:relative; height:180px; overflow:hidden; }
+.course-img-wrap img.course-img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+
+/* ── Fire strip: atmospheric ember gradient + section bleed ── */
+#fire-strip {
+  background:
+    radial-gradient(ellipse 90% 120% at 50% 50%, rgba(200,70,10,0.55) 0%, rgba(130,35,5,0.35) 35%, rgba(30,8,2,0.6) 65%, transparent 85%),
+    radial-gradient(ellipse 60% 80% at 30% 60%, rgba(180,90,15,0.25) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 80% at 70% 40%, rgba(160,50,8,0.2) 0%, transparent 55%),
+    linear-gradient(180deg, #0e0603 0%, #280c03 30%, #1e0902 70%, #0d0502 100%);
+  overflow: visible;
+  z-index: 2;
+}
+
+/* Ember glow bleeding upward into the tasting menu section */
+#fire-strip::before {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 0; right: 0;
+  height: 220px;
+  background: linear-gradient(0deg,
+    rgba(200,70,10,0.22) 0%,
+    rgba(160,50,8,0.12) 30%,
+    rgba(100,30,5,0.05) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Ember glow bleeding downward into the experience section */
+#fire-strip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0; right: 0;
+  height: 220px;
+  background: linear-gradient(180deg,
+    rgba(200,70,10,0.22) 0%,
+    rgba(160,50,8,0.12) 30%,
+    rgba(100,30,5,0.05) 60%,
+    transparent 100%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Inner image stays clipped; bleed pseudo-elements extend freely */
+#fire-strip > img, #fire-strip > .veil {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+#fire-strip > img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- ═══════ NAV ═══════════════════════════════════════ -->
+<nav id="nav">
+  <a href="#" class="nav-brand">AXIS<em>Gastronomy</em></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#chef">Chef</a></li>
+    <li><a href="#events">Events</a></li>
+  </ul>
+  <a href="#reserve" class="nav-reserve">Reserve a Table</a>
+</nav>
+
+<!-- ═══════ HERO ══════════════════════════════════════ -->
+<section id="hero">
+  <div class="hero-img">
+    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&auto=format&fit=crop&q=85" alt="AXIS dining room at night"/ onerror="this.style.opacity='0'">
+  </div>
+  <div class="hero-veil"></div>
+
+  <div class="hero-body">
+    <div class="hero-left">
+      <div class="hero-issue">Season IV · Autumn / Winter 2026</div>
+      <h1 class="hero-title">
+        <span class="hl"><span class="hli">Where</span></span>
+        <span class="hl"><span class="hli">fire</span></span>
+        <span class="hl"><span class="hli">becomes art.</span></span>
+      </h1>
+      <p class="hero-sub">An avant-garde molecular dining experience where open-fire craft meets nocturnal luxury — designed for those who seek the unrepeatable.</p>
+      <div class="hero-actions">
+        <a href="#reserve" class="btn-ember">Reserve Your Evening →</a>
+        <a href="#menu" class="btn-ghost">View Tasting Menu</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div>
+        <div class="hstat-num">12<em>+</em></div>
+        <div class="hstat-label">Courses per sitting</div>
+      </div>
+      <div>
+        <div class="hstat-num">2</div>
+        <div class="hstat-label">Michelin Stars</div>
+      </div>
+      <div>
+        <div class="hstat-num">18</div>
+        <div class="hstat-label">Seats available</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-scroll"><span>Descend</span><div class="scroll-flame"></div></div>
+</section>
+
+<!-- ═══════ TICKER ════════════════════════════════════ -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="t-word">Molecular</span><span class="t-gem">✦</span>
+    <span class="t-word lit">Open Fire</span><span class="t-gem">✦</span>
+    <span class="t-word">Nocturnal Luxury</span><span class="t-gem">✦</span>
+    <span class="t-word lit">Avant-Garde</span><span class="t-gem">✦</span>
+    <span class="t-word">Exclusive Events</span><span class="t-gem">✦</span>
+    <span class="t-word lit">Axis Gastronomy</span><span class="t-gem">✦</span>
+    <span class="t-word">Molecular</span><span class="t-gem">✦</span>
+    <span class="t-word lit">Open Fire</span><span class="t-gem">✦</span>
+    <span class="t-word">Nocturnal Luxury</span><span class="t-gem">✦</span>
+    <span class="t-word lit">Avant-Garde</span><span class="t-gem">✦</span>
+    <span class="t-word">Exclusive Events</span><span class="t-gem">✦</span>
+    <span class="t-word lit">Axis Gastronomy</span><span class="t-gem">✦</span>
+  </div>
+</div>
+
+<!-- ═══════ PHILOSOPHY ════════════════════════════════ -->
+<section id="philosophy">
+  <div class="phil-img reveal">
+    <img src="https://images.unsplash.com/photo-1551218808-d8930fd4ff57?w=900&auto=format&fit=crop&q=85" alt="Open fire cooking"/ onerror="this.style.opacity='0'">
+    <div class="phil-img-veil"></div>
+  </div>
+  <div class="phil-body">
+    <div class="sec-tag reveal">The Philosophy</div>
+    <h2 class="sec-title reveal d1">A Kitchen<br>Without <em>Rules.</em></h2>
+    <blockquote class="phil-quote reveal d2">
+      "We do not cook to feed. We cook to transport. Every ember, every foam, every silence between courses is a deliberate act of theatre."
+    </blockquote>
+    <div class="phil-signature reveal d3">— Chef Luca Moretti, Head of Gastronomy</div>
+    <p class="sec-body reveal d3">At AXIS, the kitchen operates as a laboratory and a stage simultaneously. Liquid nitrogen sits beside century-old wood smoke. Technique is infinite; ingredients are seasonal, local, and alive. Each evening's 12-course journey is conceived fresh — never repeated.</p>
+  </div>
+</section>
+
+<!-- ═══════ TASTING MENU ══════════════════════════════ -->
+<section id="menu">
+  <div class="menu-header">
+    <div>
+      <div class="menu-season reveal">Current · Autumn / Winter 2026</div>
+      <div class="sec-tag reveal">Tasting Menu</div>
+      <h2 class="sec-title reveal d1">The <em>12-Course</em><br>Journey</h2>
+    </div>
+    <p class="sec-body reveal d2" style="max-width:340px">Each course is a chapter. The full progression takes 3 hours. Wine pairings available as a supplement — curated by our sommelier.</p>
+  </div>
+
+  <div class="menu-grid">
+
+    <div class="course-card reveal d1">
+      <div class="course-img-wrap"><img class="course-img" src="https://images.unsplash.com/photo-1476224203421-9ac39bcb3327?w=700&auto=format&fit=crop&q=80" alt="Amuse-bouche"/ onerror="this.style.opacity='0'"></div>
+      <div class="course-num">01 — Arrival <span class="course-price">Included</span></div>
+      <div class="course-name">Coal Ember Amuse-Bouche</div>
+      <p class="course-desc">Three single-bite compositions — smoked quail egg in ash cream, oyster with sea foam, and charred leek tart with truffle.</p>
+      <div class="course-tags"><span class="course-tag">Smoked</span><span class="course-tag">Molecular</span></div>
+    </div>
+
+    <div class="course-card reveal d2">
+      <div class="course-img-wrap"><img class="course-img" src="https://images.unsplash.com/photo-1534482421-64566f976cfa?w=700&auto=format&fit=crop&q=80" alt="Sashimi course"/ onerror="this.style.opacity='0'"></div>
+      <div class="course-num">04 — Sea <span class="course-price">Wine: +€38</span></div>
+      <div class="course-name">Open-Fire Dashi Sashimi</div>
+      <p class="course-desc">Day-boat turbot briefly kissed by applewood flame, suspended in clear bonito dashi, finished with pickled sea herbs and roe.</p>
+      <div class="course-tags"><span class="course-tag">Fire</span><span class="course-tag">Umami</span></div>
+    </div>
+
+    <div class="course-card reveal d3">
+      <div class="course-img-wrap"><img class="course-img" src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&auto=format&fit=crop&q=80" alt="Main course"/ onerror="this.style.opacity='0'"></div>
+      <div class="course-num">08 — Earth <span class="course-price">Wine: +€55</span></div>
+      <div class="course-name">Caveman-Fire Aged Wagyu</div>
+      <p class="course-desc">A6 Kagoshima wagyu, hung 60 days, cooked directly on embers. Paired with fermented black garlic purée and crisp potato foam.</p>
+      <div class="course-tags"><span class="course-tag">Ember</span><span class="course-tag">A6 Wagyu</span><span class="course-tag">60-Day Aged</span></div>
+    </div>
+
+    <div class="course-card reveal d4">
+      <div class="course-img-wrap"><img class="course-img" src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700&auto=format&fit=crop&q=80" alt="Dessert course"/ onerror="this.style.opacity='0'"></div>
+      <div class="course-num">12 — Finale <span class="course-price">Wine: +€28</span></div>
+      <div class="course-name">Dark Chocolate Terrain</div>
+      <p class="course-desc">Smoked 72% Valrhona ganache landscape with liquid-nitrogen raspberry sorbet, caramelised buckwheat soil and edible ash.</p>
+      <div class="course-tags"><span class="course-tag">Nitrogen</span><span class="course-tag">Smoked</span></div>
+    </div>
+
+  </div>
+
+  <div style="text-align:center;margin-top:56px" class="reveal">
+    <p style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:24px">Full 12-course menu — €295 per person · Wine pairing from €110</p>
+    <a href="#reserve" class="btn-ember">Request a Table</a>
+  </div>
+</section>
+
+<!-- ═══════ FIRE STRIP ════════════════════════════════ -->
+<div id="fire-strip">
+  <img src="https://images.unsplash.com/photo-1601050690117-94f5f7f3b9ef?w=1800&auto=format&fit=crop&q=85" alt="Open fire cooking at AXIS"/ onerror="this.style.opacity='0'">
+  <div class="veil"></div>
+  <div class="strip-text">
+    <div class="strip-title">"Every plate begins<br>in the flames."</div>
+    <div class="strip-sub">Open-fire craft · Since 2019</div>
+  </div>
+</div>
+
+<!-- ═══════ EXPERIENCE GRID ═══════════════════════════ -->
+<section id="experience">
+  <div class="exp-header">
+    <div>
+      <div class="sec-tag reveal">The Space</div>
+      <h2 class="sec-title reveal d1">Eighteen<br><em>Seats.</em><br>One Night.</h2>
+    </div>
+    <p class="sec-body reveal d2">AXIS seats only 18 guests per evening, ensuring that every moment of service is unhurried and entirely personal. The room is intentionally dark — lit only by ember glow and candlelight.</p>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-cell reveal d1">
+      <img src="https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=600&auto=format&fit=crop&q=80" alt="Dining atmosphere"/ onerror="this.style.opacity='0'">
+      <div class="exp-veil"></div><div class="exp-caption">The main room</div>
+    </div>
+    <div class="exp-cell reveal d2">
+      <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=600&auto=format&fit=crop&q=80" alt="Plated dish"/ onerror="this.style.opacity='0'">
+      <div class="exp-veil"></div><div class="exp-caption">Course presentation</div>
+    </div>
+    <div class="exp-cell reveal d3">
+      <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=600&auto=format&fit=crop&q=80" alt="Kitchen theatre"/ onerror="this.style.opacity='0'">
+      <div class="exp-veil"></div><div class="exp-caption">Kitchen theatre</div>
+    </div>
+    <div class="exp-cell reveal d2">
+      <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&auto=format&fit=crop&q=80" alt="Dish detail"/ onerror="this.style.opacity='0'">
+      <div class="exp-veil"></div><div class="exp-caption">Seasonal produce</div>
+    </div>
+    <div class="exp-cell reveal d3">
+      <img src="https://images.unsplash.com/photo-1553361371-9b09328b7d77?w=600&auto=format&fit=crop&q=80" alt="Wine pairing"/ onerror="this.style.opacity='0'">
+      <div class="exp-veil"></div><div class="exp-caption">Sommelier selection</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ CHEF ════════════════════════════════════ -->
+<section id="chef">
+  <div class="chef-img reveal">
+    <img src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=700&auto=format&fit=crop&q=80" alt="Chef Luca Moretti"/ onerror="this.style.opacity='0'">
+    <div class="chef-img-veil"></div>
+    <div class="chef-award">
+      <div class="award-num">2</div>
+      <div class="award-label">Michelin Stars · 2024</div>
+    </div>
+  </div>
+  <div class="chef-body">
+    <div class="sec-tag reveal">The Creator</div>
+    <h2 class="sec-title reveal d1">Chef<br><em>Luca Moretti</em></h2>
+    <div class="chef-title reveal d2">Head of Gastronomy · AXIS</div>
+    <p class="chef-bio reveal d3">Trained under Ferran Adrià at elBulli, Heston Blumenthal at The Fat Duck, and René Redzepi at Noma, Luca returned to Oslo with a single conviction: that fire is the oldest and most honest cooking technique on earth. At AXIS, he fuses that conviction with molecular precision — resulting in dishes that are simultaneously ancient and impossible.</p>
+    <div class="chef-facts reveal d4">
+      <div class="chef-fact">
+        <div class="fact-num">22<em>yr</em></div>
+        <div class="fact-label">Professional cooking career across 8 countries</div>
+      </div>
+      <div class="chef-fact">
+        <div class="fact-num">3</div>
+        <div class="fact-label">World's 50 Best restaurants trained under</div>
+      </div>
+      <div class="chef-fact">
+        <div class="fact-num">400<em>+</em></div>
+        <div class="fact-label">Original recipes in the AXIS archive</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════ EVENTS ════════════════════════════════════ -->
+<section id="events">
+  <div class="events-header">
+    <div class="sec-tag reveal">Exclusive Events</div>
+    <h2 class="sec-title reveal d1">Private<br><em>Sittings</em></h2>
+    <p class="sec-body reveal d2">AXIS is available for private hire and bespoke culinary events. Each event is designed from scratch — a unique menu, a unique evening.</p>
+  </div>
+  <div class="events-grid">
+
+    <div class="event-card reveal d1">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=500&auto=format&fit=crop&q=80" alt="Private Dining"/ onerror="this.style.opacity='0'">
+        <div class="event-img-veil"></div>
+        <div class="event-type">Private Hire</div>
+      </div>
+      <div class="event-body">
+        <div class="event-date">Available Year-Round</div>
+        <div class="event-name">Exclusive Private Dining</div>
+        <p class="event-desc">The entire AXIS room, reserved for your party of up to 18. A bespoke menu crafted around your brief, delivered with full brigade service.</p>
+        <div class="event-price">From €4,800 <span>/ full sitting</span></div>
+      </div>
+    </div>
+
+    <div class="event-card reveal d2">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500&auto=format&fit=crop&q=80" alt="Chef Table"/ onerror="this.style.opacity='0'">
+        <div class="event-img-veil"></div>
+        <div class="event-type">Chef's Table</div>
+      </div>
+      <div class="event-body">
+        <div class="event-date">Thursdays — Monthly</div>
+        <div class="event-name">Kitchen Counter Experience</div>
+        <p class="event-desc">Six seats at the pass, directly facing the kitchen. Watch each of your 12 courses composed in real time. Includes a personal dialogue with Chef Moretti.</p>
+        <div class="event-price">€480 <span>/ per person</span></div>
+      </div>
+    </div>
+
+    <div class="event-card reveal d3">
+      <div class="event-img">
+        <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=500&auto=format&fit=crop&q=80" alt="Wine Dinner"/ onerror="this.style.opacity='0'">
+        <div class="event-img-veil"></div>
+        <div class="event-type">Paired Dinner</div>
+      </div>
+      <div class="event-body">
+        <div class="event-date">15 November 2026</div>
+        <div class="event-name">Grand Cru & Ember Evening</div>
+        <p class="event-desc">A curated 8-course fire menu paired with eight grand cru Burgundies, hosted with our Head Sommelier. Limited to 14 guests.</p>
+        <div class="event-price">€620 <span>/ per person</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════ RESERVATION ═══════════════════════════════ -->
+<section id="reserve">
+  <div class="reserve-info">
+    <div class="sec-tag reveal">Request a Sitting</div>
+    <h2 class="sec-title reveal d1">Reserve<br>Your <em>Evening</em></h2>
+    <p class="sec-body reveal d2">AXIS opens five evenings per week. Each sitting begins at 19:30. We hold your table for 15 minutes. Cancellations within 48 hours are non-refundable.</p>
+    <div class="reserve-detail reveal d3">
+      <div class="rdetail">
+        <div class="rdetail-icon">🕯</div>
+        <div>
+          <div class="rdetail-label">Opening Hours</div>
+          <div class="rdetail-val">Wednesday – Sunday · 19:30 single sitting</div>
+        </div>
+      </div>
+      <div class="rdetail">
+        <div class="rdetail-icon">📍</div>
+        <div>
+          <div class="rdetail-label">Location</div>
+          <div class="rdetail-val">Rådhusgata 17, 0158 Oslo, Norway</div>
+        </div>
+      </div>
+      <div class="rdetail">
+        <div class="rdetail-icon">✉</div>
+        <div>
+          <div class="rdetail-label">Enquiries</div>
+          <div class="rdetail-val">table@axisgastronomy.no · +47 22 00 00 00</div>
+        </div>
+      </div>
+      <div class="rdetail">
+        <div class="rdetail-icon">💳</div>
+        <div>
+          <div class="rdetail-label">Deposit</div>
+          <div class="rdetail-val">€95 per person required to confirm. Applied to your bill on the night.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="reserve-form reveal d2">
+    <div class="form-row-2">
+      <div class="fgroup">
+        <label class="flabel">First Name</label>
+        <input type="text" class="finput" placeholder="Ingrid"/>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Last Name</label>
+        <input type="text" class="finput" placeholder="Larsen"/>
+      </div>
+    </div>
+    <div class="fgroup">
+      <label class="flabel">Email Address</label>
+      <input type="email" class="finput" placeholder="you@example.com"/>
+    </div>
+    <div class="fgroup">
+      <label class="flabel">Phone Number</label>
+      <input type="tel" class="finput" placeholder="+47 000 00 000"/>
+    </div>
+    <div class="form-row-2">
+      <div class="fgroup">
+        <label class="flabel">Preferred Date</label>
+        <input type="date" class="finput"/>
+      </div>
+      <div class="fgroup">
+        <label class="flabel">Number of Guests</label>
+        <select class="fselect finput">
+          <option>2 guests</option>
+          <option>3 guests</option>
+          <option>4 guests</option>
+          <option>5 guests</option>
+          <option>6 guests</option>
+          <option>Private hire (7–18)</option>
+        </select>
+      </div>
+    </div>
+    <div class="fgroup">
+      <label class="flabel">Dietary Requirements / Notes</label>
+      <textarea class="ftextarea" placeholder="Allergies, celebrations, special requests…"></textarea>
+    </div>
+    <div class="fgroup">
+      <label class="flabel">Wine Pairing</label>
+      <select class="fselect finput">
+        <option>No wine pairing</option>
+        <option>Classic pairing — +€110/person</option>
+        <option>Grand cru pairing — +€195/person</option>
+        <option>Non-alcoholic pairing — +€65/person</option>
+      </select>
+    </div>
+    <button class="btn-submit">Request Reservation →</button>
+    <p class="form-note">A member of our team will confirm within 24 hours.<br>Deposit collected upon confirmation.</p>
+  </div>
+</section>
+
+<!-- ═══════ FOOTER ════════════════════════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">AXIS</div>
+      <div class="footer-sub">Gastronomy · Oslo · Est. 2019</div>
+      <p class="footer-desc">An avant-garde molecular dining experience where open-fire craft meets nocturnal luxury. Eighteen seats. One sitting. Every evening.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#menu">Tasting Menu</a></li>
+        <li><a href="#experience">The Space</a></li>
+        <li><a href="#chef">The Chef</a></li>
+        <li><a href="#events">Events</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Visit</h5>
+      <ul>
+        <li><a href="#">Rådhusgata 17, Oslo</a></li>
+        <li><a href="#">Wed–Sun · 19:30</a></li>
+        <li><a href="#">+47 22 00 00 00</a></li>
+        <li><a href="#">table@axisgastronomy.no</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Policies</h5>
+      <ul>
+        <li><a href="#">Dress Code</a></li>
+        <li><a href="#">Cancellation Policy</a></li>
+        <li><a href="#">Gift Vouchers</a></li>
+        <li><a href="#">Press & Media</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 AXIS Gastronomy AS · All rights reserved</p>
+    <div class="footer-socials">
+      <a href="#" class="soc">IG</a>
+      <a href="#" class="soc">FB</a>
+      <a href="#" class="soc">TT</a>
+      <a href="#" class="soc">YT</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Cursor */
+const cur=document.getElementById('cur'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+(function anim(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(anim);})();
+
+/* Nav */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('scrolled',scrollY>60));
+
+/* Reveal */
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* Reservation submit */
+document.querySelector('.btn-submit').addEventListener('click',function(){
+  this.textContent='Request Sent ✓';
+  this.style.background='var(--gold)';
+  this.style.clipPath='none';
+  setTimeout(()=>{this.textContent='Request Reservation →';this.style.background='';this.style.clipPath='';},3000);
+});
+</script>
+</body>
+</html>
